@@ -1,0 +1,39 @@
+# BusinessTable
+
+A configuration-driven Vue 3 and TypeScript table component for business applications, built on VXE Table. It separates business data and actions from reusable table behavior.
+
+[中文文档](README.md) · [Usage](docs/USAGE.md) · [Contributing](CONTRIBUTING.md) · [Roadmap](ROADMAP.md)
+
+## Features
+
+- Local data or remote data providers with pagination and cancellation.
+- Column visibility, width, ordering and left/right pinning.
+- Named views, value mapping, numeric and currency formatting, and row actions.
+- Stable column IDs and pluggable persistence (local storage or backend API).
+- Type checking, unit tests, library and demo builds, and Chromium end-to-end tests.
+
+## Getting started
+
+Use Node.js 22.12+ and pnpm 10.17.1.
+
+```bash
+git clone https://github.com/gw-hhh/business-table.git
+cd business-table
+npx pnpm@10.17.1 install --frozen-lockfile
+npx pnpm@10.17.1 run dev -- --host 127.0.0.1
+```
+
+Open http://127.0.0.1:5173/.
+
+```vue
+<BusinessTable table-key="asset.list" row-key="id" :columns="columns" :data-source="dataSource" :persistence="persistence" :views="views" :actions="actions" />
+```
+
+## Release checks
+
+```bash
+npx pnpm@10.17.1 exec playwright install chromium
+npx pnpm@10.17.1 run verify:release
+```
+
+The legacy reference directory is not a production dependency. See the [migration matrix](docs/LEGACY-MIGRATION.md). Licensing is under review; public availability alone does not grant reuse rights.
