@@ -4,7 +4,7 @@ test('demo keeps a stable content height and preserves column controls', async (
   await page.goto('/')
   const table = page.locator('[data-business-table]')
   await expect(table).toBeVisible()
-  await expect(page.locator('span:visible', { hasText: 'Q20260901-0001' }).first()).toBeVisible()
+  await expect(page.locator('span:visible', { hasText: 'DEMO-0001' }).first()).toBeVisible()
   await expect(page.getByRole('button', { name: '下一页' })).toBeDisabled()
   const height = () => table.evaluate(element => element.getBoundingClientRect().height)
   expect(await height()).toBeLessThan(700)
