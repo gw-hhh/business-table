@@ -82,10 +82,10 @@
   },
   "pnpm": {
     "overrides": {
-      "@vue/compiler-core>source-map-js": "1.2.2",
       "jsdom>undici": "8.12.2",
       "js-beautify>glob": "14.0.6",
-      "editorconfig>minimatch": "11.0.10"
+      "editorconfig>minimatch": "11.0.10",
+      "source-map-js": "1.3.0"
     }
   }
 }
