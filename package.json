@@ -4,7 +4,7 @@
   "private": false,
   "type": "module",
   "description": "Configuration-driven enterprise Vue 3 business table component",
-  "license": "UNLICENSED",
+  "license": "MIT",
   "main": "dist/business-table.umd.cjs",
   "module": "dist/business-table.js",
   "types": "dist/types/index.d.ts",
@@ -20,7 +20,12 @@
     "dist",
     "README.md",
     "CHANGELOG.md",
-    "docs"
+    "docs",
+    "README.en.md",
+    "CONTRIBUTING.md",
+    "ROADMAP.md",
+    "SECURITY.md",
+    "LICENSE-SCOPE.md"
   ],
   "scripts": {
     "dev": "vite",
@@ -29,20 +34,21 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "build:types": "vue-tsc --declaration --emitDeclarationOnly -p tsconfig.build.json",
-    "build:lib": "npm run type-check && npm run build:types && vite build",
+    "build:lib": "npm run type-check && vite build && npm run build:types",
     "build:demo": "vite build --config vite.demo.config.ts",
     "build": "npm run build:lib && npm run build:demo",
     "audit:portability": "node scripts/portability-audit.mjs",
     "audit:sfc": "node scripts/sfc-syntax-audit.mjs",
     "test:e2e": "playwright test",
-    "verify:release": "npm run audit:portability && npm run audit:sfc && npm run type-check && npm run test && npm run build && npm run test:e2e"
+    "verify:release": "npm run audit:portability && npm run audit:sfc && npm run type-check && npm run test && npm run build && npm run audit:package && npm run test:e2e",
+    "audit:package": "node scripts/package-audit.mjs"
   },
   "peerDependencies": {
     "vue": ">=3.5.43 <4",
     "vxe-table": ">=4.21.10 <5"
   },
   "dependencies": {
-    "zod": "^4.4.3",
+    "zod": "^4.6.6",
     "@vxe-ui/core": "^4.4.24",
     "dom-zindex": "^1.0.7",
     "xe-utils": "^4.0.13"
@@ -52,8 +58,8 @@
     "@vue/test-utils": "^2.4.11",
     "@types/node": "^26.0.1",
     "typescript": "^6.0.0",
-    "vite": "^8.3.0",
-    "vitest": "^4.1.10",
+    "vite": "^8.3.3",
+    "vitest": "^4.1.12",
     "vue": "3.5.43",
     "vue-tsc": "^3.3.11",
     "vxe-table": "4.21.10",
@@ -67,5 +73,20 @@
   "sideEffects": [
     "**/*.css"
   ],
-  "packageManager": "pnpm@10.17.1"
+  "packageManager": "pnpm@10.17.1",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/gw-hhh/business-table.git"
+  },
+  "bugs": {
+    "url": "https://github.com/gw-hhh/business-table/issues"
+  },
+  "pnpm": {
+    "overrides": {
+      "jsdom>undici": "8.12.2",
+      "js-beautify>glob": "14.0.6",
+      "editorconfig>minimatch": "11.0.10",
+      "source-map-js": "1.3.0"
+    }
+  }
 }

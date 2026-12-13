@@ -1,10 +1,10 @@
 import type{ColumnConfig,DataSource,Query,QueryResult}from'../src'
 export interface QuoteRow extends Record<string,unknown>{id:string;name:string;customer:string;amount:number;status:number;owner:string;date:string}
 export const rows:QuoteRow[]=[
-{id:'Q20260901-0001',name:'二期计量系统改造',customer:'澄川水务',amount:63860,status:1,owner:'林予安',date:'2026-11-02'},
-{id:'Q20260901-0002',name:'化学品储罐监测',customer:'澄川水务',amount:237450,status:2,owner:'林予安',date:'2026-11-02'},
-{id:'Q20260902-0003',name:'生产线测量点升级',customer:'泽临管道',amount:231540,status:2,owner:'陈景行',date:'2026-12-22'},
-{id:'Q20260903-0004',name:'智能水厂仪表配置',customer:'临溪能源',amount:189050,status:3,owner:'周子衡',date:'2026-11-03'}]
+{id:'DEMO-0001',name:'示例项目 A · 计量系统',customer:'示例客户 A',amount:12500,status:1,owner:'示例用户 A',date:'2030-01-15'},
+{id:'DEMO-0002',name:'示例项目 B · 储罐监测',customer:'示例客户 A',amount:26500,status:2,owner:'示例用户 A',date:'2030-01-15'},
+{id:'DEMO-0003',name:'示例项目 C · 产线测量',customer:'示例客户 B',amount:24800,status:2,owner:'示例用户 B',date:'2030-02-12'},
+{id:'DEMO-0004',name:'示例项目 D · 水厂仪表',customer:'示例客户 C',amount:19400,status:3,owner:'示例用户 C',date:'2030-01-16'}]
 export const quoteColumns:ColumnConfig<QuoteRow>[]=[
 {id:'id',field:'id',title:'报价编号',width:170,fixed:'left',sortable:true},
 {id:'name',field:'name',title:'项目名称',minWidth:220,sortable:true},
