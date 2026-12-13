@@ -4,7 +4,7 @@ Thank you for your interest in BusinessTable. Please open an issue before substa
 
 ## Development
 
-Use Node.js 22.12+ and pnpm 10.17.1. Branch from `development`, keep changes focused, and add regression tests. Preserve stable column IDs and avoid importing the legacy reference directory into production code.
+Use Node.js 22.22.2+ (22.x) and pnpm 10.17.1. Branch from `development`, keep changes focused, and add regression tests. Preserve stable column IDs and avoid importing the legacy reference directory into production code.
 
 ```bash
 npx pnpm@10.17.1 install --frozen-lockfile

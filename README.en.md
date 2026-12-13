@@ -14,7 +14,7 @@ A configuration-driven Vue 3 and TypeScript table component for business applica
 
 ## Getting started
 
-Use Node.js 22.12+ and pnpm 10.17.1.
+Use Node.js 22.22.2+ (22.x) and pnpm 10.17.1.
 
 ```bash
 git clone https://github.com/gw-hhh/business-table.git

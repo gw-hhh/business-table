@@ -6,7 +6,7 @@
 
 ## 本地运行 Demo
 
-建议使用 Node.js 22.12+ 和 pnpm 10.17.1。
+建议使用 Node.js 22.22.2+（22.x） 和 pnpm 10.17.1。
 
 ```bash
 git clone https://github.com/gw-hhh/business-table.git

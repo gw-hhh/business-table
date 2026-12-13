@@ -7,6 +7,7 @@
 
 - Fix the library build order so Vite no longer removes the generated TypeScript declarations.
 - Check public package entry points and include bundled dependency notices.
+- Update vulnerable dependencies in the runtime and development toolchain.
 
 ## 1.0.0 (existing package version; release not yet verified)
 
