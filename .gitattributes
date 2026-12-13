@@ -1,2 +1,5 @@
 # Keep every byte of the supplied reference archive, including original line endings.
 reference/legacy-v3.1/quotation-manager-v3.1/** -text
+
+# Do not include legacy material in source distribution archives.
+reference export-ignore

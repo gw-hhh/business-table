@@ -1,0 +1,57 @@
+name: Publish demo to GitHub Pages
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: business-table-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.17.1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+      - name: Install Chromium
+        run: pnpm exec playwright install --with-deps chromium
+      - name: Full release gate
+        run: pnpm run verify:release
+      - name: Build demo for project URL
+        run: pnpm run build:demo --base=/business-table/
+      - name: Check Pages artifact
+        run: |
+          test -s demo-dist/index.html
+          grep -q '/business-table/assets/' demo-dist/index.html
+          test -z "$(find demo-dist -mindepth 1 -maxdepth 1 ! -name index.html ! -name assets -print -quit)"
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: demo-dist
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
