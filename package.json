@@ -20,7 +20,11 @@
     "dist",
     "README.md",
     "CHANGELOG.md",
-    "docs"
+    "docs",
+    "README.en.md",
+    "CONTRIBUTING.md",
+    "ROADMAP.md",
+    "SECURITY.md"
   ],
   "scripts": {
     "dev": "vite",
@@ -29,13 +33,14 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "build:types": "vue-tsc --declaration --emitDeclarationOnly -p tsconfig.build.json",
-    "build:lib": "npm run type-check && npm run build:types && vite build",
+    "build:lib": "npm run type-check && vite build && npm run build:types",
     "build:demo": "vite build --config vite.demo.config.ts",
     "build": "npm run build:lib && npm run build:demo",
     "audit:portability": "node scripts/portability-audit.mjs",
     "audit:sfc": "node scripts/sfc-syntax-audit.mjs",
     "test:e2e": "playwright test",
-    "verify:release": "npm run audit:portability && npm run audit:sfc && npm run type-check && npm run test && npm run build && npm run test:e2e"
+    "verify:release": "npm run audit:portability && npm run audit:sfc && npm run type-check && npm run test && npm run build && npm run audit:package && npm run test:e2e",
+    "audit:package": "node scripts/package-audit.mjs"
   },
   "peerDependencies": {
     "vue": ">=3.5.43 <4",
@@ -67,5 +72,12 @@
   "sideEffects": [
     "**/*.css"
   ],
-  "packageManager": "pnpm@10.17.1"
+  "packageManager": "pnpm@10.17.1",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/gw-hhh/business-table.git"
+  },
+  "bugs": {
+    "url": "https://github.com/gw-hhh/business-table/issues"
+  }
 }

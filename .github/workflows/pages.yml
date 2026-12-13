@@ -37,8 +37,9 @@ jobs:
       - name: Check Pages artifact
         run: |
           test -s demo-dist/index.html
+          test -s demo-dist/third-party-notices.md
           grep -q '/business-table/assets/' demo-dist/index.html
-          test -z "$(find demo-dist -mindepth 1 -maxdepth 1 ! -name index.html ! -name assets -print -quit)"
+          test -z "$(find demo-dist -mindepth 1 -maxdepth 1 ! -name index.html ! -name assets ! -name third-party-notices.md -print -quit)"
       - uses: actions/upload-pages-artifact@v4
         with:
           path: demo-dist

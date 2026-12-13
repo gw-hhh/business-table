@@ -36,7 +36,7 @@ npx pnpm@10.17.1 exec playwright install chromium
 npx pnpm@10.17.1 run verify:release
 ```
 
-This gate checks portability, Vue SFC syntax, types, unit tests, both builds and Chromium end-to-end behavior. See the [migration matrix](docs/LEGACY-MIGRATION.md) for differences from the legacy interface.
+This gate checks portability, Vue SFC syntax, types, unit tests, both builds, package entry points, and Chromium end-to-end behavior. See the [migration matrix](docs/LEGACY-MIGRATION.md) for differences from the legacy interface.
 
 ## Licensing
 

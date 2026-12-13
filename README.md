@@ -27,11 +27,11 @@ npx pnpm@10.17.1 run dev --host 127.0.0.1
 
 ## Release gate
 
-发布候选提交必须通过可移植性与 SFC 审计、类型检查、单元测试、组件库和 Demo 构建，以及 Chromium 端到端测试。安装 Chromium 后运行 `npx pnpm@10.17.1 run verify:release`。
+发布候选提交必须通过可移植性与 SFC 审计、类型检查、单元测试、组件库和 Demo 构建、包入口检查，以及 Chromium 端到端测试。安装 Chromium 后运行 `npx pnpm@10.17.1 run verify:release`。
 
 Playwright 同时检查开发页面和构建后的 Demo，捕获 console.error、pageerror、原生 window error 和 unhandledrejection。单独运行 E2E 前先执行 `npm run build:demo`。
 
-迁移范围、旧版功能/UI/交互差异及分批计划见 [迁移矩阵](docs/LEGACY-MIGRATION.md)。[旧版原包](reference/legacy-v3.1/README.md)仅作参考，不参与正式构建。Provider 生命周期与分页行为见 [使用说明](docs/USAGE.md)。
+迁移范围、旧版功能/UI/交互差异及分批计划见 [迁移矩阵](docs/LEGACY-MIGRATION.md)。旧版参考材料不参与正式构建。Provider 生命周期与分页行为见 [使用说明](docs/USAGE.md)。
 
 ## 授权
 

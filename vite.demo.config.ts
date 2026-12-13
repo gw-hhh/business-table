@@ -1,1 +1,1 @@
-import{defineConfig}from'vite';import vue from'@vitejs/plugin-vue';export default defineConfig({plugins:[vue()],build:{outDir:'demo-dist',emptyOutDir:true}})
+import{defineConfig}from'vite';import vue from'@vitejs/plugin-vue';export default defineConfig({plugins:[vue()],build:{license:{fileName:'third-party-notices.md'},outDir:'demo-dist',emptyOutDir:true}})
