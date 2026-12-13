@@ -4,7 +4,7 @@ This is a proposed roadmap, not a commitment to dates or completed features.
 
 ## Near term
 
-- Clarify licensing and provenance of the legacy reference material.
+- Keep the legacy reference material out of published artifacts and review its provenance separately.
 - Verify that the hosted mock demo loads at the repository subpath and supports the core table interactions.
 - Add integration examples that do not depend on a private service or data source.
 - Document public component contracts and persistence adapters.

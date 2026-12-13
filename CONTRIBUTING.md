@@ -12,7 +12,7 @@ npx pnpm@10.17.1 exec playwright install chromium
 npx pnpm@10.17.1 run verify:release
 ```
 
-Open a pull request against `development` with a summary, test results and screenshots for UI changes. The full release gate must pass before merging to `main`. Only submit material you have the right to contribute. Keep legacy reference files separate, and use synthetic fixtures for tests, screenshots and examples. See the [security policy](SECURITY.md) for private reporting.
+Open a pull request against `development` with a summary, test results and screenshots for UI changes. The full release gate must pass before merging to `main`. Only submit material you have the right to contribute under the [project license](LICENSE-SCOPE.md). Keep legacy reference files separate, and use synthetic fixtures for tests, screenshots and examples. See the [security policy](SECURITY.md) for private reporting.
 
 ## 中文贡献说明
 

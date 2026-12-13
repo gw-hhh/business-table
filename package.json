@@ -4,7 +4,7 @@
   "private": false,
   "type": "module",
   "description": "Configuration-driven enterprise Vue 3 business table component",
-  "license": "UNLICENSED",
+  "license": "MIT",
   "main": "dist/business-table.umd.cjs",
   "module": "dist/business-table.js",
   "types": "dist/types/index.d.ts",
@@ -24,7 +24,8 @@
     "README.en.md",
     "CONTRIBUTING.md",
     "ROADMAP.md",
-    "SECURITY.md"
+    "SECURITY.md",
+    "LICENSE-SCOPE.md"
   ],
   "scripts": {
     "dev": "vite",

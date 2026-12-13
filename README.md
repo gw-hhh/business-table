@@ -1,12 +1,12 @@
 # BusinessTable
 
-[English](README.en.md) · [贡献指南](CONTRIBUTING.md) · [路线图](ROADMAP.md) · [更新日志](CHANGELOG.md) · [安全问题](SECURITY.md)
+[English](README.en.md) · [在线 Demo](https://gw-hhh.github.io/business-table/) · [贡献指南](CONTRIBUTING.md) · [路线图](ROADMAP.md) · [更新日志](CHANGELOG.md) · [安全问题](SECURITY.md)
 
 企业级、配置驱动的 Vue 3 通用业务表格二次封装。业务页面只负责数据、列定义、持久化适配器和业务操作；分页、列设置、视图、格式化与操作布局由组件提供。
 
 ## 本地运行 Demo
 
-建议使用 Node.js 22.22.2+（22.x） 和 pnpm 10.17.1。
+建议使用 Node.js 22.22.2+（22.x）和 pnpm 10.17.1。
 
 ```bash
 git clone https://github.com/gw-hhh/business-table.git
@@ -35,4 +35,4 @@ Playwright 同时检查开发页面和构建后的 Demo，捕获 console.error�
 
 ## 授权
 
-当前包标记为 `UNLICENSED`。公开可见不等于授予复用权；`reference/` 中的旧版材料独立核对，不参与构建或发布。第三方依赖遵循各自的许可证。
+项目自有部分采用 [MIT](LICENSE)。旧版参考材料和第三方依赖不在此授权范围内，详见[许可证范围](LICENSE-SCOPE.md)。

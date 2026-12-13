@@ -2,7 +2,7 @@
 
 A configuration-driven Vue 3 and TypeScript table component for business applications, built on VXE Table. It separates business data and actions from reusable table behavior.
 
-[中文文档](README.md) · [Usage](docs/USAGE.md) · [Contributing](CONTRIBUTING.md) · [Roadmap](ROADMAP.md) · [Changelog](CHANGELOG.md) · [Security](SECURITY.md)
+[中文文档](README.md) · [Live demo](https://gw-hhh.github.io/business-table/) · [Usage](docs/USAGE.md) · [Contributing](CONTRIBUTING.md) · [Roadmap](ROADMAP.md) · [Changelog](CHANGELOG.md) · [Security](SECURITY.md)
 
 ## Features
 
@@ -40,4 +40,4 @@ This gate checks portability, Vue SFC syntax, types, unit tests, both builds, pa
 
 ## Licensing
 
-The package is currently marked `UNLICENSED`. Public visibility does not grant reuse rights. The legacy material under `reference/` is reviewed separately and is not part of the build or published demo. Third-party dependencies retain their own licenses.
+The original project is available under [MIT](LICENSE). The [license scope](LICENSE-SCOPE.md) explains the exclusions for legacy reference material and third-party dependencies.

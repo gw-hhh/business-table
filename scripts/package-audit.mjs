@@ -7,6 +7,7 @@ import { fileURLToPath } from 'node:url'
 const root = new URL('../', import.meta.url)
 const pkg = JSON.parse(readFileSync(new URL('package.json', root), 'utf8'))
 const packageEntries = [pkg.main, pkg.module, pkg.types, ...Object.values(pkg.exports['.']), pkg.exports['./style.css'], 'dist/third-party-notices.md']
+if (pkg.license === 'MIT') packageEntries.push('LICENSE', 'LICENSE-SCOPE.md')
 const npm = process.env.npm_execpath
 if (!npm) throw new Error('Run the package audit with npm run audit:package.')
 const [packed] = JSON.parse(execFileSync(process.execPath, [npm, 'pack', '--dry-run', '--json', '--ignore-scripts'], { cwd: root, encoding: 'utf8' }))
