@@ -1,8 +1,8 @@
 # BusinessTable
 
-[English](README.en.md) · [在线 Demo](https://gw-hhh.github.io/business-table/) · [贡献指南](CONTRIBUTING.md) · [路线图](ROADMAP.md) · [更新日志](CHANGELOG.md) · [安全问题](SECURITY.md)
+[English](README.en.md) · [在线 Demo](https://gw-hhh.github.io/business-table/) · [版本下载](https://github.com/gw-hhh/business-table/releases) · [贡献指南](CONTRIBUTING.md) · [路线图](ROADMAP.md) · [更新日志](CHANGELOG.md) · [安全问题](SECURITY.md)
 
-企业级、配置驱动的 Vue 3 通用业务表格二次封装。业务页面只负责数据、列定义、持久化适配器和业务操作；分页、列设置、视图、格式化与操作布局由组件提供。
+当报价、库存、订单等页面都需要搜索、分页、列设置和状态格式时，可以把共同的表格行为交给 BusinessTable。它基于 Vue 3、TypeScript 和 VXE Table。业务页面只提供列、数据来源和操作，表格负责查询状态、展示和布局。
 
 ## 本地运行 Demo
 
@@ -15,15 +15,59 @@ npx pnpm@10.17.1 install --frozen-lockfile
 npx pnpm@10.17.1 run dev --host 127.0.0.1
 ```
 
-打开 http://127.0.0.1:5173/ 。Demo 使用演示数据，不需要连接业务后台。可体验列设置、分页、筛选与视图；不要录入真实业务数据。
+打开 http://127.0.0.1:5173/ 。也可以直接打开在线 Demo：在「视图」里选「评审中」，搜索「示例客户 B」，再打开「列设置」试试冻结列。Demo 使用虚构数据，不需要连接后台。
 
-## 快速接入
+## 快速接入：一张本地报价表
 
-```vue
-<BusinessTable table-key="asset.list" row-key="id" :columns="columns" :data-source="dataSource" :persistence="persistence" :views="views" :actions="actions" />
+在已有 Vue 3 项目中使用（Vue `>=3.5.43 <4`、VXE Table `>=4.21.10 <5`）。当前包通过 [GitHub Releases](https://github.com/gw-hhh/business-table/releases) 分发，未发布到 npm registry。
+
+```bash
+pnpm add "vxe-table@^4.21.10" "https://github.com/gw-hhh/business-table/releases/download/v1.0.0/company-business-table-1.0.0.tgz"
 ```
 
-支持本地 data 或远程 dataSource。用户配置使用稳定 column.id 保存，不保存 VXE 内部对象。
+在 `main.ts` 注册表格底层组件并加载样式：
+
+```ts
+import { createApp } from 'vue'
+import BusinessTablePlugin from '@company/business-table'
+import '@company/business-table/style.css'
+import App from './App.vue'
+
+createApp(App).use(BusinessTablePlugin).mount('#app')
+```
+
+将以下内容放入 `App.vue`：
+
+```vue
+<script setup lang="ts">
+import { BusinessTable, createLocalStoragePersistence, type ColumnConfig } from '@company/business-table'
+
+type Quote = { id: string; customer: string; amount: number }
+
+const rows: Quote[] = [
+  { id: 'DEMO-001', customer: '示例客户 A', amount: 12500 },
+  { id: 'DEMO-002', customer: '示例客户 B', amount: 19400 },
+]
+
+const columns: ColumnConfig<Quote>[] = [
+  { id: 'quote-id', field: 'id', title: '报价编号', fixed: 'left' },
+  { id: 'customer', field: 'customer', title: '客户', sortable: true },
+  { id: 'amount', field: 'amount', title: '金额', type: 'currency', numberFormat: { style: 'currency', currency: 'CNY' } },
+]
+
+const persistence = createLocalStoragePersistence()
+</script>
+
+<template>
+  <BusinessTable table-key="quotes.list" row-key="id" :data="rows" :columns="columns" :persistence="persistence" />
+</template>
+```
+
+传入 `data` 时，搜索、排序和分页在浏览器内完成；如果服务端掌握完整数据，改传 `dataSource`，由业务接口处理查询。表格设置会通过示例中的适配器保存在当前浏览器。请为每张表使用独立的 `table-key`，并保持行键和列 ID 稳定。参见[本地数据、远程接口和配置保存](docs/USAGE.md)。
+
+## 适用范围
+
+组件管理表格，不提供业务后台。行操作由宿主应用编写；鉴权、数据写入、审批和审计由业务系统负责。Demo 中的操作只展示反馈，不修改后端数据。需要固定高度、虚拟滚动或完整替换旧系统时，请先查看[使用说明](docs/USAGE.md)和[迁移矩阵](docs/LEGACY-MIGRATION.md)。
 
 ## Release gate
 

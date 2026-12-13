@@ -2,12 +2,15 @@
 
 This is a proposed roadmap, not a commitment to dates or completed features.
 
+## Available today
+
+- [v1.0.0 release](https://github.com/gw-hhh/business-table/releases/tag/v1.0.0) with MIT scope, package downloads, and a [synthetic-data demo](https://gw-hhh.github.io/business-table/).
+- [Integration guide](docs/USAGE.md) for local rows, paginated APIs, and saved column settings.
+
 ## Near term
 
 - Keep the legacy reference material out of published artifacts and review its provenance separately.
-- Verify that the hosted mock demo loads at the repository subpath and supports the core table interactions.
-- Add integration examples that do not depend on a private service or data source.
-- Document public component contracts and persistence adapters.
+- Broaden examples based on real integration questions, starting with error handling and host-specific actions.
 
 ## Next
 
@@ -17,7 +20,7 @@ This is a proposed roadmap, not a commitment to dates or completed features.
 
 ## Longer term
 
-- Document the tested package artifacts and compatibility before announcing public distribution.
+- Review further distribution options based on community demand; the component is currently distributed via GitHub Releases.
 - Collect community feedback on integration, performance and extensibility.
 
 See [migration matrix](docs/LEGACY-MIGRATION.md) for existing migration scope.
