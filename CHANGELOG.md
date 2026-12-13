@@ -2,7 +2,8 @@
 
 ## Unreleased
 
-- Add English project documentation, contribution guidance and a proposed roadmap.
+- Extend the existing Chinese and English guides with a local demo quick start, release checks, and clear licensing boundaries.
+- Add a private security reporting route and public-reproduction guidance.
 
 ## 1.0.0 (existing package version; release not yet verified)
 

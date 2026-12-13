@@ -1,19 +1,21 @@
 # BusinessTable
 
-[English](README.en.md) · [贡献指南](CONTRIBUTING.md) · [路线图](ROADMAP.md) · [更新日志](CHANGELOG.md)
+[English](README.en.md) · [贡献指南](CONTRIBUTING.md) · [路线图](ROADMAP.md) · [更新日志](CHANGELOG.md) · [安全问题](SECURITY.md)
 
 企业级、配置驱动的 Vue 3 通用业务表格二次封装。业务页面只负责数据、列定义、持久化适配器和业务操作；分页、列设置、视图、格式化与操作布局由组件提供。
 
-## 运行
+## 本地运行 Demo
+
+建议使用 Node.js 22.12+ 和 pnpm 10.17.1。
 
 ```bash
+git clone https://github.com/gw-hhh/business-table.git
+cd business-table
 npx pnpm@10.17.1 install --frozen-lockfile
-npx pnpm@10.17.1 exec playwright install chromium
-npx pnpm@10.17.1 run verify:release
-npx pnpm@10.17.1 run dev -- --host 127.0.0.1
+npx pnpm@10.17.1 run dev --host 127.0.0.1
 ```
 
-打开 http://127.0.0.1:5173/ 。
+打开 http://127.0.0.1:5173/ 。Demo 使用演示数据，不需要连接业务后台。可体验列设置、分页、筛选与视图；不要录入真实业务数据。
 
 ## 快速接入
 
@@ -25,8 +27,12 @@ npx pnpm@10.17.1 run dev -- --host 127.0.0.1
 
 ## Release gate
 
-`npm run verify:release` 必须同时通过 portability audit、SFC audit、vue-tsc、Vitest、组件库构建、Demo 构建和 Playwright Chromium E2E，才允许从 development 合并 main。
+发布候选提交必须通过可移植性与 SFC 审计、类型检查、单元测试、组件库和 Demo 构建，以及 Chromium 端到端测试。安装 Chromium 后运行 `npx pnpm@10.17.1 run verify:release`。
 
 Playwright 同时检查开发页面和构建后的 Demo，捕获 console.error、pageerror、原生 window error 和 unhandledrejection。单独运行 E2E 前先执行 `npm run build:demo`。
 
 迁移范围、旧版功能/UI/交互差异及分批计划见 [迁移矩阵](docs/LEGACY-MIGRATION.md)。[旧版原包](reference/legacy-v3.1/README.md)仅作参考，不参与正式构建。Provider 生命周期与分页行为见 [使用说明](docs/USAGE.md)。
+
+## 授权
+
+当前包标记为 `UNLICENSED`。公开可见不等于授予复用权；`reference/` 中的旧版材料独立核对，不参与构建或发布。第三方依赖遵循各自的许可证。
